@@ -14,7 +14,7 @@
 # `datalad containers-run`, wrapped in duct to record resource usage. The run commit records the
 # command, its inputs (the code, and the Dandiset's manifest in sourcedata/) and its outputs (the
 # dataset it mints from the manifest in sourcedata/001888/, with the dandiset.yaml it
-# downloads from https://dandiarchive.s3.amazonaws.com/dandisets/001888/draft/dandiset.yaml?versionId=5c7TnuIS0sDfsuanKj6R3cbKPwuZqDUh, and derivatives/). duct's records go to logs/.
+# downloads from https://dandiarchive.s3.amazonaws.com/dandisets/001888/draft/dandiset.yaml?versionId=sdP2tsUXMwTzyOiEs_4hI33SQtvaVK5g, and derivatives/). duct's records go to logs/.
 #
 # A failed run must not leave a partial output behind, since any file under the capsule's
 # derivatives/ marks it successful. Its logs are kept either way, which marks it failed.
@@ -121,7 +121,7 @@ duct --output-prefix "${CAPSULE}/logs/duct_" --fail-time 0 --message "pipeline-d
         --input "${CAPSULE}/sourcedata/assets.jsonld" \
         --output "${CAPSULE}/sourcedata/${DANDISET_ID}" \
         --output "${CAPSULE}/derivatives" \
-        "bash '${CAPSULE}/code/run.sh' '${CAPSULE}' '${DANDISET_ID}' '${CAPSULE}/code/pipeline-dandi+validate_desc-default_parameters.json' 'https://dandiarchive.s3.amazonaws.com/dandisets/001888/draft/dandiset.yaml?versionId=5c7TnuIS0sDfsuanKj6R3cbKPwuZqDUh'" &
+        "bash '${CAPSULE}/code/run.sh' '${CAPSULE}' '${DANDISET_ID}' '${CAPSULE}/code/pipeline-dandi+validate_desc-default_parameters.json' 'https://dandiarchive.s3.amazonaws.com/dandisets/001888/draft/dandiset.yaml?versionId=sdP2tsUXMwTzyOiEs_4hI33SQtvaVK5g'" &
 DUCT_PID=$!
 trap stop_run TERM INT
 wait "$DUCT_PID" || run_status=$?
